@@ -1,7 +1,7 @@
 pipeline {
     agent { label "Jenkins-Agent" }
     environment {
-              APP_NAME = "register-app-pipeline"
+              APP_NAME = "register-app-ci"
     }
 
     stages {
@@ -13,7 +13,7 @@ pipeline {
 
         stage("Checkout from SCM") {
                steps {
-                   git branch: 'main', credentialsId: 'github', url: 'https://github.com/niroshaum/gitops-register-app'
+                   git branch: 'main', credentialsId: 'github', url: 'https://github.com/KumarN24/gitops-register-app'
                }
         }
 
@@ -30,13 +30,13 @@ pipeline {
         stage("Push the changed deployment file to Git") {
             steps {
                 sh """
-                   git config --global user.name "niroshaum"
-                   git config --global user.email "nishanirosha5@gmail.com"
+                   git config --global user.name "KumarN24"
+                   git config --global user.email "kumarpns1475@gmail.com"
                    git add deployment.yaml
                    git commit -m "Updated Deployment Manifest"
                 """
                 withCredentials([gitUsernamePassword(credentialsId: 'github', gitToolName: 'Default')]) {
-                  sh "git push https://github.com/niroshaum/gitops-register-app main"
+                  sh "git push https://github.com/KumarN24/gitops-register-app main"
                 }
             }
         }
